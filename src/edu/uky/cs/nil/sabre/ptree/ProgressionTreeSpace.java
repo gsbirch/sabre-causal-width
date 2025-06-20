@@ -27,7 +27,8 @@ import edu.uky.cs.nil.sabre.util.Worker.Status;
 public class ProgressionTreeSpace implements ProgressionSpace<Long> {
 	
 	/** The tree structure that represents all states in the space */
-	private final ProgressionTree tree;
+	// made public so it is accessible to causal width and frontier classes
+	public final ProgressionTree tree;
 	
 	/**
 	 * Constructs a new tree-based progression state space.
