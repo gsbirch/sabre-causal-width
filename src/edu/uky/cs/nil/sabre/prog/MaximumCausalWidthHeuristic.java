@@ -181,16 +181,6 @@ public class MaximumCausalWidthHeuristic implements ProgressionCost {
 		// prevID represents the state right before the action is taken
 		// it is index and not index - 1 because the root is stuck at the front
 		long prevID = nodeIDs.get(index);
-		
-		// special case for the last node
-		// simply check if the state before it has a lower utility
-		if (index == actions.size() - 1) {
-			Value newUtil = tree.getUtility(prevID);
-			// If the character is the author, the last action is "unnecessary" if we aren't at the desired utility
-			return ((node.getCharacter() == null && node.getUtility(null).compareTo(node.getSearch().getGoal()) >= 0) ||
-				// otherwise we want the action to increase utility
-				(node.getCharacter() != null && oldUtil.compareTo(newUtil) > 0));
-		}
 
 		for (int i = index + 1; i < actions.size(); i++) {
 			CompiledAction nextAct = actions.get(i);
